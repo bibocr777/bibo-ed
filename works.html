@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأعمال — Bibo ED</title>
+<meta name="description" content="أعمال مونتاج: ريلز، إعلانات، فيديو كليب، بودكاست. دوس على أي فيديو يشغّل مع الصوت.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ccff33'/%3E%3Cpath d='M26 19l21 13-21 13z' fill='%2307070a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="bibo-grain" aria-hidden="true"></div>
+<div class="bibo-progress" aria-hidden="true"><i data-progress></i></div>
+
+<header class="bibo-nav">
+  <div class="bibo-wrap bibo-nav-inner">
+    <a class="bibo-logo" href="index.html" aria-label="Bibo ED — الرئيسية">
+      <span class="bibo-logo-mark" aria-hidden="true"><i></i></span>
+      <span>BIBO<em>ED</em></span>
+    </a>
+    <nav class="bibo-nav-links" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="works.html" aria-current="page">الأعمال</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="bibo-nav-cta" href="contact.html"><span class="bibo-dot" aria-hidden="true"></span> متاح للمشاريع</a>
+    <button class="bibo-burger" type="button" aria-label="افتح القائمة" aria-expanded="false" aria-controls="bibo-menu"><span></span><span></span></button>
+  </div>
+  <div class="bibo-menu" id="bibo-menu" hidden>
+    <nav aria-label="قائمة الموبايل">
+      <a href="index.html">الرئيسية</a>
+      <a href="works.html">الأعمال</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <p class="bibo-menu-foot">BIBO ED · مونتاج فيديو</p>
+  </div>
+</header>
+
+<main>
+  <section class="bibo-page-head">
+    <div class="bibo-wrap">
+      <p class="bibo-eyebrow"><span class="bibo-dot" aria-hidden="true"></span> أعمال · SELECTED WORK</p>
+      <h1 class="bibo-page-title">الأعمال</h1>
+      <p class="bibo-page-sub">كل فيديو هنا اتعمل من الأول: قص، إيقاع، ألوان، وساوند. دوس على أي كارت يشغّل الفيديو مع الصوت.</p>
+    </div>
+  </section>
+
+  <section class="bibo-section" style="padding-block-start:0">
+    <div class="bibo-wrap">
+      <div class="bibo-filters" data-filters aria-label="فلترة الأعمال"></div>
+      <div class="bibo-works-grid" data-grid></div>
+      <p class="bibo-empty" data-empty hidden>مفيش فيديوهات في القسم ده لسه.</p>
+    </div>
+  </section>
+
+  <section class="bibo-band">
+    <div class="bibo-wrap bibo-band-inner" data-reveal>
+      <div>
+        <h2>عايز فيديو زي دول؟</h2>
+        <p>ابعتلي الفكرة على واتساب، وأنا أقولك إزاي نحوّلها لفيديو.</p>
+      </div>
+      <a class="bibo-btn bibo-btn-dark" href="contact.html">كلّمني
+        <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="bibo-footer">
+  <div class="bibo-wrap">
+    <div class="bibo-footer-top">
+      <p class="bibo-footer-logo">BIBO<em>ED</em></p>
+      <nav aria-label="روابط الفوتر">
+        <a href="index.html">الرئيسية</a>
+        <a href="works.html">الأعمال</a>
+        <a href="contact.html">تواصل</a>
+      </nav>
+      <div class="bibo-footer-contact">
+        <a href="tel:+201207851063" dir="ltr">+20 120 785 1063</a>
+        <a href="https://www.instagram.com/bibo.cr7.7/" target="_blank" rel="noopener" dir="ltr">@bibo.cr7.7</a>
+      </div>
+    </div>
+    <p class="bibo-legal">© <span data-year>2026</span> Bibo ED · مونتاج فيديو · مصر</p>
+  </div>
+</footer>
+
+<div class="bibo-lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="مشغل الفيديو" hidden>
+  <div class="bibo-lightbox-inner">
+    <button class="bibo-lightbox-close" type="button" data-lightbox-close aria-label="اقفل الفيديو">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="bibo-lightbox-frame" data-lightbox-frame></div>
+    <div class="bibo-lightbox-bar">
+      <p class="bibo-lightbox-title" data-lightbox-title></p>
+      <div class="bibo-lightbox-links">
+        <a href="#" data-lightbox-yt target="_blank" rel="noopener">افتحه على يوتيوب</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/videos.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

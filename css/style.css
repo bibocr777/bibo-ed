@@ -1,0 +1,435 @@
+/* ============================================================
+   Bibo ED — style.css
+   موقع بورتفوليو مونتاج. كل الكلاسات بتبدأ بـ bibo- عشان مفيش
+   تعارض مع أي حاجة تانية لو حبيت تضيف سكشن جديد.
+   ============================================================ */
+
+:root{
+  --bg:#07070a;
+  --bg-2:#0b0b10;
+  --panel:#101017;
+  --ink:#f4f1e8;
+  --muted:#9d9daa;
+  --line:rgba(244,241,232,.14);
+  --line-soft:rgba(244,241,232,.07);
+  --acid:#ccff33;
+  --acid-dim:#a8d92a;
+  --amber:#ffb454;
+  --r-sm:10px;
+  --r-md:16px;
+  --r-lg:24px;
+  --pad:clamp(20px,5vw,64px);
+  --max:1200px;
+  --f-body:"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic","Helvetica Neue",Arial,Tahoma,sans-serif;
+  --f-mono:ui-monospace,"SF Mono","Cascadia Mono","Courier New",monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-body);
+  font-size:clamp(15px,1.05vw,17px);
+  line-height:1.7;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{list-style:none;padding:0}
+::selection{background:var(--acid);color:#07070a}
+
+:focus-visible{outline:2px solid var(--acid);outline-offset:3px;border-radius:4px}
+
+.bibo-wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+
+/* ---------- طبقة الجرين + شريط التقدم ---------- */
+.bibo-grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode:screen;
+}
+.bibo-progress{position:fixed;inset-block-start:0;inset-inline:0;height:2px;z-index:70;background:transparent}
+.bibo-progress i{display:block;height:100%;width:0;background:var(--acid);box-shadow:0 0 12px rgba(204,255,51,.6)}
+
+/* ---------- الناف بار ---------- */
+.bibo-nav{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(14px) saturate(140%);
+  border-block-end:1px solid var(--line-soft);
+}
+.bibo-nav-inner{display:flex;align-items:center;gap:clamp(12px,3vw,32px);height:68px}
+
+.bibo-logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;font-size:1.05rem;direction:ltr}
+.bibo-logo em{font-style:normal;color:var(--acid)}
+.bibo-logo-mark{position:relative;display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--line);border-radius:7px}
+.bibo-logo-mark i{width:0;height:0;border-inline-start:8px solid var(--acid);border-block:5px solid transparent;transform:translateX(1px)}
+
+.bibo-nav-links{display:none;gap:clamp(16px,2vw,28px);margin-inline-start:auto;font-size:.95rem}
+.bibo-nav-links a{color:var(--muted);position:relative;padding-block:4px;transition:color .25s var(--ease)}
+.bibo-nav-links a:hover,.bibo-nav-links a[aria-current="page"]{color:var(--ink)}
+.bibo-nav-links a[aria-current="page"]::after{content:"";position:absolute;inset-inline:0;inset-block-end:-2px;height:2px;background:var(--acid)}
+
+.bibo-nav-cta{
+  display:none;align-items:center;gap:8px;margin-inline-start:auto;
+  border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  font-size:.82rem;color:var(--ink);white-space:nowrap;
+}
+.bibo-nav-cta:hover{border-color:var(--acid);color:var(--acid)}
+
+.bibo-dot{width:7px;height:7px;border-radius:50%;background:var(--acid);display:inline-block;box-shadow:0 0 0 0 rgba(204,255,51,.7);animation:bibo-pulse 2.4s infinite}
+@keyframes bibo-pulse{
+  0%{box-shadow:0 0 0 0 rgba(204,255,51,.55)}
+  70%{box-shadow:0 0 0 9px rgba(204,255,51,0)}
+  100%{box-shadow:0 0 0 0 rgba(204,255,51,0)}
+}
+
+.bibo-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;margin-inline-start:auto;align-items:flex-end}
+.bibo-burger span{display:block;height:2px;width:24px;background:var(--ink);transition:transform .3s var(--ease),width .3s var(--ease)}
+.bibo-burger span:last-child{width:16px}
+.bibo-burger[aria-expanded="true"] span:first-child{transform:translateY(4px) rotate(45deg)}
+.bibo-burger[aria-expanded="true"] span:last-child{width:24px;transform:translateY(-4px) rotate(-45deg)}
+
+.bibo-menu{position:fixed;inset:68px 0 auto 0;background:var(--bg-2);border-block-end:1px solid var(--line);padding:16px var(--pad) 28px;z-index:49}
+.bibo-menu nav{display:grid;gap:2px}
+.bibo-menu nav a{padding-block:14px;border-block-end:1px solid var(--line-soft);font-size:1.35rem;font-weight:700}
+.bibo-menu-foot{margin-block-start:20px;color:var(--muted);font-size:.8rem;letter-spacing:.14em;direction:ltr;text-align:start}
+
+/* ---------- الهيرو ---------- */
+.bibo-hero{position:relative;padding-block:clamp(40px,7vw,84px) clamp(36px,6vw,72px);overflow:hidden}
+.bibo-hero::before{
+  content:"";position:absolute;inset-block-start:-30%;inset-inline-end:-20%;
+  width:min(70vw,760px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(204,255,51,.13),transparent 62%);
+  filter:blur(20px);pointer-events:none;
+}
+.bibo-hero-inner{display:grid;gap:clamp(28px,5vw,56px);position:relative}
+
+.bibo-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.76rem;letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.bibo-eyebrow .bibo-dot{width:6px;height:6px}
+
+.bibo-title{
+  font-size:clamp(3.6rem,17vw,11rem);
+  line-height:.84;
+  letter-spacing:-.035em;
+  font-weight:900;
+  margin-block:clamp(10px,2vw,18px) clamp(14px,2vw,22px);
+  direction:ltr;
+  text-align:end;
+  font-family:"Arial Black","Segoe UI Black",var(--f-body);
+}
+.bibo-title-out{
+  color:transparent;
+  -webkit-text-stroke:1.5px var(--ink);
+  text-stroke:1.5px var(--ink);
+}
+
+.bibo-hero-sub{max-width:46ch;color:#cfcdc6;font-size:clamp(1rem,1.4vw,1.15rem)}
+
+.bibo-actions{display:flex;flex-wrap:wrap;gap:12px;margin-block-start:clamp(20px,3vw,30px)}
+
+.bibo-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:1px solid transparent;transition:transform .25s var(--ease),background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease);
+}
+.bibo-btn svg{transition:transform .25s var(--ease)}
+.bibo-btn:hover{transform:translateY(-2px)}
+.bibo-btn:hover svg{transform:translateX(-4px)}
+.bibo-btn-acid{background:var(--acid);color:#07070a}
+.bibo-btn-acid:hover{background:#d8ff5c}
+.bibo-btn-ghost{border-color:var(--line);color:var(--ink)}
+.bibo-btn-ghost:hover{border-color:var(--ink)}
+.bibo-btn-dark{background:#07070a;color:var(--acid)}
+.bibo-btn-dark:hover{background:#111}
+.bibo-btn-wa{background:#25d366;color:#052e16}
+.bibo-btn-wa:hover{background:#3ee27c}
+
+.bibo-hero-tags{margin-block-start:clamp(22px,3vw,32px);color:var(--muted);font-size:.86rem;letter-spacing:.02em}
+
+.bibo-reel{position:relative}
+.bibo-reel-frame{
+  position:relative;border-radius:var(--r-lg);overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(140deg,#1b1b24,#0a0a0f 65%);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.02) inset;
+  aspect-ratio:16/10;
+}
+.bibo-reel-frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.05)}
+.bibo-reel-play{
+  position:absolute;inset-block-end:16px;inset-inline-start:16px;
+  width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(7,7,10,.6);border:1px solid rgba(244,241,232,.28);
+  backdrop-filter:blur(6px);color:var(--ink);
+}
+.bibo-reel-scan{
+  position:absolute;inset-block:0;width:2px;background:var(--acid);
+  box-shadow:0 0 18px rgba(204,255,51,.8);inset-inline-start:0;
+  animation:bibo-scan 7s var(--ease) infinite;
+}
+@keyframes bibo-scan{
+  0%{inset-inline-start:4%;opacity:0}
+  10%{opacity:1}
+  85%{opacity:1}
+  100%{inset-inline-start:96%;opacity:0}
+}
+.bibo-reel-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-block-start:12px;padding-inline:4px;
+  font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;color:var(--muted);
+}
+.bibo-reel-label{color:var(--acid);letter-spacing:.18em}
+
+.bibo-tc{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;color:var(--muted)}
+
+/* ---------- الشريط المتحرك ---------- */
+.bibo-marquee{
+  border-block:1px solid var(--line);
+  padding-block:clamp(12px,2vw,20px);overflow:hidden;background:var(--bg-2);
+}
+.bibo-marquee-track{display:flex;align-items:center;gap:clamp(16px,3vw,34px);width:max-content;animation:bibo-marquee 38s linear infinite}
+.bibo-marquee-track span{font-size:clamp(1.1rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.bibo-marquee-track i{color:var(--acid);font-style:normal;font-size:.8em}
+@keyframes bibo-marquee{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ---------- سكشنز ---------- */
+.bibo-section{padding-block:clamp(56px,9vw,110px);position:relative}
+.bibo-section-alt{background:var(--bg-2);border-block:1px solid var(--line-soft)}
+
+.bibo-sec-head{max-width:60ch;margin-block-end:clamp(28px,4vw,48px)}
+.bibo-kicker{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:.74rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.bibo-kicker span{color:var(--acid)}
+.bibo-h2{font-size:clamp(1.9rem,4.6vw,3.1rem);line-height:1.12;letter-spacing:-.02em;margin-block:10px 12px;font-weight:800}
+.bibo-lede{color:var(--muted);font-size:clamp(.98rem,1.2vw,1.06rem);max-width:52ch}
+
+.bibo-grid{display:grid;gap:clamp(12px,1.6vw,18px)}
+.bibo-grid-3{grid-template-columns:1fr}
+
+.bibo-card{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--r-md);
+  padding:clamp(18px,2.4vw,26px);position:relative;overflow:hidden;
+  transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease);
+}
+.bibo-card::after{
+  content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:100%;height:2px;
+  background:linear-gradient(90deg,var(--acid),transparent 65%);
+  transform:scaleX(0);transform-origin:inline-start;transition:transform .45s var(--ease);
+}
+.bibo-card:hover{border-color:rgba(204,255,51,.35);transform:translateY(-3px);background:#12121a}
+.bibo-card:hover::after{transform:scaleX(1)}
+
+.bibo-service h3{font-size:clamp(1.05rem,1.5vw,1.2rem);margin-block:14px 8px;font-weight:800}
+.bibo-service p{color:var(--muted);font-size:.95rem}
+.bibo-num{font-family:var(--f-mono);font-size:.72rem;color:var(--acid);letter-spacing:.16em}
+
+/* ---------- خطوات الشغل ---------- */
+.bibo-steps{display:grid;gap:0;position:relative}
+.bibo-step{
+  position:relative;padding:0 0 clamp(26px,3.4vw,38px);
+  padding-inline-start:clamp(34px,5vw,52px);
+  border-inline-start:1px solid var(--line);
+}
+.bibo-step:last-child{border-inline-start-color:transparent;padding-block-end:0}
+.bibo-step::before{
+  content:"";position:absolute;inset-block-start:6px;inset-inline-start:-5px;
+  width:9px;height:9px;border-radius:50%;background:var(--bg-2);border:2px solid var(--acid);
+}
+.bibo-step h3{font-size:clamp(1.1rem,1.8vw,1.35rem);margin-block:6px 6px;font-weight:800}
+.bibo-step p{color:var(--muted);max-width:44ch;font-size:.96rem}
+
+/* ---------- الاقتباس ---------- */
+.bibo-quote-section{padding-block:clamp(48px,7vw,90px)}
+.bibo-quote p{font-size:clamp(1.5rem,4.2vw,2.9rem);line-height:1.28;font-weight:800;letter-spacing:-.02em;max-width:22ch}
+.bibo-mark{color:var(--acid);position:relative;white-space:nowrap}
+.bibo-mark::after{
+  content:"";position:absolute;inset-inline:0;inset-block-end:-2px;height:3px;background:var(--acid);opacity:.35;
+}
+
+/* ---------- باند الدعوة ---------- */
+.bibo-band{background:var(--acid);color:#07070a;padding-block:clamp(36px,5vw,64px)}
+.bibo-band-inner{display:grid;gap:20px;align-items:center}
+.bibo-band h2{font-size:clamp(1.7rem,4.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;font-weight:900}
+.bibo-band p{color:#1b2000;margin-block-start:8px;font-size:1rem}
+.bibo-band .bibo-btn{justify-self:start}
+
+/* ---------- الفوتر ---------- */
+.bibo-footer{background:var(--bg);border-block-start:1px solid var(--line-soft);padding-block:clamp(34px,5vw,56px) 26px}
+.bibo-footer-top{display:grid;gap:22px;padding-block-end:26px;border-block-end:1px solid var(--line-soft)}
+.bibo-footer-logo{font-size:1.4rem;font-weight:900;letter-spacing:.05em;direction:ltr}
+.bibo-footer-logo em{font-style:normal;color:var(--acid)}
+.bibo-footer nav{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:.95rem}
+.bibo-footer nav a:hover{color:var(--ink)}
+.bibo-footer-contact{display:grid;gap:8px;font-size:.95rem;color:var(--muted)}
+.bibo-footer-contact a:hover{color:var(--acid)}
+.bibo-legal{margin-block-start:20px;color:#6d6d78;font-size:.8rem}
+
+/* ---------- صفحة الأعمال ---------- */
+.bibo-page-head{padding-block:clamp(40px,6vw,76px) clamp(18px,3vw,28px);position:relative}
+.bibo-page-title{font-size:clamp(2.6rem,10vw,7rem);line-height:1;letter-spacing:-.04em;font-weight:900;direction:ltr;text-align:end;margin-block-start:clamp(10px,1.6vw,18px)}
+.bibo-page-title-out{color:transparent;-webkit-text-stroke:1.4px var(--ink)}
+.bibo-page-sub{color:var(--muted);max-width:52ch;margin-block-start:clamp(14px,2vw,22px);font-size:clamp(.98rem,1.2vw,1.08rem)}
+
+.bibo-filters{display:flex;flex-wrap:wrap;gap:8px;margin-block-end:clamp(22px,3vw,32px)}
+.bibo-chip{
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+  font-size:.88rem;color:var(--muted);transition:all .25s var(--ease);
+}
+.bibo-chip:hover{color:var(--ink);border-color:var(--ink)}
+.bibo-chip.is-active{background:var(--acid);color:#07070a;border-color:var(--acid);font-weight:700}
+
+.bibo-works-grid{display:grid;gap:clamp(14px,2vw,24px);grid-template-columns:1fr}
+
+.bibo-work{
+  border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden;background:var(--panel);
+  transition:border-color .3s var(--ease),transform .3s var(--ease),opacity .3s var(--ease);
+}
+.bibo-work:hover{border-color:rgba(204,255,51,.4);transform:translateY(-3px)}
+.bibo-work[hidden]{display:none}
+
+.bibo-work-media{
+  position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(135deg,#1a1a24,#0a0a0f 62%);padding:0;border:0;
+}
+.bibo-work-media img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease),filter .4s var(--ease);filter:saturate(.9)}
+.bibo-work:hover .bibo-work-media img{transform:scale(1.04);filter:saturate(1.05)}
+.bibo-work-media iframe{
+  position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;
+  transform:scale(1.25);
+}
+.bibo-work-play{
+  position:absolute;inset-block-end:12px;inset-inline-start:12px;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(7,7,10,.62);border:1px solid rgba(244,241,232,.3);
+  color:var(--ink);backdrop-filter:blur(6px);transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+}
+.bibo-work:hover .bibo-work-play{background:var(--acid);color:#07070a;border-color:var(--acid);transform:scale(1.06)}
+.bibo-work-badge{
+  position:absolute;inset-block-start:12px;left:12px;
+  font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;
+  background:rgba(7,7,10,.75);border:1px solid rgba(244,241,232,.2);
+  border-radius:6px;padding:3px 7px;color:#e8e6de;
+}
+.bibo-work-body{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 16px 18px}
+.bibo-work-body h3{font-size:1.02rem;font-weight:700;line-height:1.4}
+.bibo-work-tag{color:var(--muted);font-size:.8rem;white-space:nowrap;border:1px solid var(--line-soft);border-radius:999px;padding:2px 10px}
+
+.bibo-empty{padding:40px 0;color:var(--muted);text-align:center}
+
+/* ---------- اللايت بوكس ---------- */
+.bibo-lightbox{
+  position:fixed;inset:0;z-index:80;display:grid;place-items:center;
+  background:rgba(4,4,7,.92);backdrop-filter:blur(8px);
+  padding:clamp(14px,4vw,40px);opacity:0;pointer-events:none;transition:opacity .3s var(--ease);
+}
+.bibo-lightbox.is-open{opacity:1;pointer-events:auto}
+.bibo-lightbox-inner{width:min(1000px,100%);position:relative}
+.bibo-lightbox-frame{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+.bibo-lightbox-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bibo-lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-block-start:14px;flex-wrap:wrap}
+.bibo-lightbox-title{font-weight:700}
+.bibo-lightbox-links{display:flex;gap:14px;font-size:.88rem;color:var(--muted)}
+.bibo-lightbox-links a:hover{color:var(--acid)}
+.bibo-lightbox-close{
+  position:absolute;inset-block-start:-46px;inset-inline-end:0;
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  border:1px solid var(--line);color:var(--ink);background:rgba(255,255,255,.04);
+}
+.bibo-lightbox-close:hover{border-color:var(--acid);color:var(--acid)}
+
+/* ---------- صفحة التواصل ---------- */
+.bibo-contact-grid{display:grid;gap:clamp(12px,1.8vw,20px);margin-block-start:clamp(24px,4vw,40px)}
+
+.bibo-contact-card{
+  display:flex;align-items:center;gap:16px;
+  border:1px solid var(--line-soft);border-radius:var(--r-md);background:var(--panel);
+  padding:clamp(16px,2.4vw,24px);transition:border-color .3s var(--ease),transform .3s var(--ease),background .3s var(--ease);
+}
+.bibo-contact-card:hover{border-color:rgba(204,255,51,.4);transform:translateY(-2px);background:#12121a}
+.bibo-contact-main{display:flex;align-items:center;gap:16px;flex:1 1 auto;min-width:0}
+.bibo-contact-icon{
+  flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+  background:rgba(204,255,51,.1);color:var(--acid);border:1px solid rgba(204,255,51,.22);
+}
+.bibo-contact-icon.is-wa{background:rgba(37,211,102,.12);color:#3ee27c;border-color:rgba(37,211,102,.28)}
+.bibo-contact-icon.is-ig{background:rgba(255,180,84,.1);color:var(--amber);border-color:rgba(255,180,84,.28)}
+.bibo-contact-card h3{font-size:1rem;font-weight:700}
+.bibo-contact-card p{color:var(--muted);font-size:.9rem;direction:ltr;text-align:start}
+.bibo-contact-arrow{margin-inline-start:auto;color:var(--muted)}
+
+.bibo-copy{
+  margin-inline-start:auto;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:.78rem;color:var(--muted);
+}
+.bibo-copy:hover{color:var(--acid);border-color:var(--acid)}
+
+.bibo-wa-block{
+  margin-block-start:clamp(24px,4vw,40px);
+  border:1px solid rgba(37,211,102,.3);border-radius:var(--r-lg);
+  background:linear-gradient(160deg,rgba(37,211,102,.1),rgba(37,211,102,.02));
+  padding:clamp(20px,3.4vw,34px);
+}
+.bibo-wa-block h2{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;letter-spacing:-.01em}
+.bibo-wa-block p{color:#c9cdc4;margin-block:8px 20px;max-width:48ch;font-size:.96rem}
+.bibo-wa-block .bibo-btn{margin-block-start:4px}
+
+.bibo-form{display:grid;gap:14px;margin-block-start:clamp(26px,4vw,40px)}
+.bibo-form-row{display:grid;gap:14px}
+.bibo-field{display:grid;gap:6px}
+.bibo-field label{font-size:.82rem;color:var(--muted);letter-spacing:.02em}
+.bibo-field input,.bibo-field textarea{
+  width:100%;background:#0c0c12;border:1px solid var(--line);border-radius:var(--r-sm);
+  padding:12px 14px;color:var(--ink);font:inherit;font-size:.95rem;transition:border-color .25s var(--ease);
+}
+.bibo-field textarea{min-height:110px;resize:vertical}
+.bibo-field input:focus,.bibo-field textarea:focus{outline:none;border-color:var(--acid)}
+.bibo-field input::placeholder,.bibo-field textarea::placeholder{color:#5c5c68}
+.bibo-form-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bibo-form-hint{color:var(--muted);font-size:.82rem}
+
+/* ---------- أنيميشن الظهور ---------- */
+[data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+[data-reveal].is-in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  [data-reveal]{opacity:1;transform:none}
+  .bibo-reel-scan{display:none}
+}
+
+/* ---------- التابلت ---------- */
+@media (min-width:720px){
+  .bibo-grid-3{grid-template-columns:repeat(2,1fr)}
+  .bibo-works-grid{grid-template-columns:repeat(2,1fr)}
+  .bibo-contact-grid{grid-template-columns:repeat(2,1fr)}
+  .bibo-footer-top{grid-template-columns:1fr auto auto;align-items:start}
+  .bibo-form-row{grid-template-columns:1fr 1fr}
+  .bibo-band-inner{grid-template-columns:1fr auto}
+  .bibo-band .bibo-btn{justify-self:end}
+  .bibo-wa-block{display:grid;grid-template-columns:1fr auto;gap:clamp(18px,3vw,44px);align-items:center}
+  .bibo-wa-block p{margin-block:8px 0}
+  .bibo-wa-block .bibo-btn{justify-self:end;margin-block-start:0}
+}
+
+/* ---------- الديسكتوب ---------- */
+@media (min-width:960px){
+  .bibo-nav-links{display:flex;margin-inline-start:0}
+  .bibo-nav-cta{display:inline-flex;margin-inline-start:auto}
+  .bibo-burger{display:none}
+  .bibo-menu{display:none !important}
+  .bibo-hero-inner{grid-template-columns:1.08fr .92fr;align-items:center}
+  .bibo-grid-3{grid-template-columns:repeat(3,1fr)}
+  .bibo-works-grid{grid-template-columns:repeat(3,1fr)}
+  .bibo-steps{grid-template-columns:repeat(4,1fr);gap:clamp(16px,2vw,28px)}
+  .bibo-step{border-inline-start:1px solid var(--line);padding-inline-start:20px;padding-block-end:0}
+  .bibo-step:last-child{border-inline-start-color:var(--line)}
+  .bibo-page-head{padding-block:clamp(56px,7vw,96px) clamp(20px,3vw,32px)}
+}
